@@ -1,0 +1,5 @@
+/.agent-notes/
+/node_modules/
+/dist/
+*.local
+*.log
