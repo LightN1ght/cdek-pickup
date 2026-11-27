@@ -68,8 +68,13 @@ export default function App() {
         <h1>Выбор пункта выдачи СДЭК</h1>
         {registry && (
           <p className="registry-date">
-            {registry.isSynthetic ? 'Тестовые данные. Дата примера ' : 'Дата проверки данных '}
-            <time dateTime={registry.checkedOn}>{registry.checkedOn.split('-').reverse().join('.')}</time>
+            {registry.isSynthetic && <span className="registry-note">Тестовые данные</span>}
+            <span>
+              {registry.isSynthetic ? 'Дата примера ' : 'Дата проверки данных '}
+              <time dateTime={registry.checkedOn}>
+                {registry.checkedOn.split('-').reverse().join('.')}
+              </time>
+            </span>
           </p>
         )}
       </header>
@@ -82,7 +87,7 @@ export default function App() {
 
       {loadState.status === 'error' && (
         <div className="pickup-panel load-error">
-          <p role="alert">Не удалось загрузить реестр пунктов выдачи.</p>
+          <p role="alert">Не удалось загрузить реестр пунктов выдачи</p>
           <button className="action-button" type="button" onClick={retryLoading}>
             Повторить
           </button>
@@ -137,12 +142,17 @@ export default function App() {
             </button>
           </div>
 
-          <div role="status">
+          <div className="confirmation-status" role="status">
             {confirmedPoint && (
               <div className="pickup-confirmation">
-                <p className="confirmation-title">Пункт выдачи подтверждён</p>
-                <p>{confirmedPoint.address}</p>
-                <p>Код ПВЗ <span className="pickup-code">{confirmedPoint.code}</span></p>
+                <div className="confirmation-address">
+                  <p className="confirmation-title">Пункт выдачи подтверждён</p>
+                  <p>{confirmedPoint.address}</p>
+                </div>
+                <dl className="confirmation-code">
+                  <dt>Код ПВЗ</dt>
+                  <dd>{confirmedPoint.code}</dd>
+                </dl>
               </div>
             )}
           </div>
