@@ -8,4 +8,5 @@ export type PickupPoint = Readonly<{
 export type Registry = Readonly<{
   points: readonly PickupPoint[]
   checkedOn: string
+  isSynthetic: boolean
 }>

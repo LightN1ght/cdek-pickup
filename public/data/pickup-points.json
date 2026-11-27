@@ -1,0 +1,42 @@
+{
+  "checkedOn": "2026-11-27",
+  "isSynthetic": true,
+  "points": [
+    {
+      "code": "TEST-101",
+      "city": "Учебный город",
+      "address": "ул. Примерная, 7",
+      "availableForPickup": true
+    },
+    {
+      "code": "TEST-102",
+      "city": "Учебный город",
+      "address": "ул. Запасная, 9",
+      "availableForPickup": false
+    },
+    {
+      "code": "TEST-103",
+      "city": "Учебный город",
+      "address": "пер. Тихий, 12",
+      "availableForPickup": true
+    },
+    {
+      "code": "TEST-203",
+      "city": "Макетный",
+      "address": "проспект Образцовый, 5",
+      "availableForPickup": true
+    },
+    {
+      "code": "TEST-204",
+      "city": "Макетный",
+      "address": "ул. Большая Демонстрационная, 26, вход со стороны внутреннего двора",
+      "availableForPickup": true
+    },
+    {
+      "code": "TEST-205",
+      "city": "Макетный",
+      "address": "ул. Резервная, 31",
+      "availableForPickup": false
+    }
+  ]
+}
