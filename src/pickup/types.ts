@@ -9,4 +9,5 @@ export type Registry = Readonly<{
   points: readonly PickupPoint[]
   checkedOn: string
   isSynthetic: boolean
+  demoParcelWeightKg?: number
 }>
