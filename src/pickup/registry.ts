@@ -40,8 +40,13 @@ function parseRegistry(value: unknown): Registry {
     throw new Error('Invalid pickup registry')
   }
 
-  const { checkedOn, isSynthetic = false, points: entries } = value
-  if (!isCalendarDate(checkedOn) || typeof isSynthetic !== 'boolean' || !Array.isArray(entries)) {
+  const { checkedOn, isSynthetic = false, hasDemoAvailability = false, points: entries } = value
+  if (
+    !isCalendarDate(checkedOn) ||
+    typeof isSynthetic !== 'boolean' ||
+    typeof hasDemoAvailability !== 'boolean' ||
+    !Array.isArray(entries)
+  ) {
     throw new Error('Invalid pickup registry fields')
   }
   const points = entries.map(parsePoint)
@@ -53,6 +58,7 @@ function parseRegistry(value: unknown): Registry {
     points,
     checkedOn,
     isSynthetic,
+    hasDemoAvailability,
   }
 }
 

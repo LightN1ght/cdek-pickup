@@ -75,6 +75,9 @@ export default function App() {
                 {registry.checkedOn.split('-').reverse().join('.')}
               </time>
             </span>
+            {registry.hasDemoAvailability && (
+              <span className="registry-note">У некоторых ПВЗ тестовый статус выдачи.</span>
+            )}
           </p>
         )}
       </header>
