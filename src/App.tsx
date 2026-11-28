@@ -75,9 +75,6 @@ export default function App() {
                 {registry.checkedOn.split('-').reverse().join('.')}
               </time>
             </span>
-            {registry.demoParcelWeightKg !== undefined && (
-              <span>Демо для посылки весом {registry.demoParcelWeightKg} кг</span>
-            )}
           </p>
         )}
       </header>
