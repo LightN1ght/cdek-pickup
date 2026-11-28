@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import publishedRegistry from '../../public/data/pickup-points.json?raw'
+import { confirmPickupPoint, searchPickupPoints } from './pickupPoints.ts'
 import { loadRegistry } from './registry.ts'
 
 const point = {
@@ -57,6 +59,25 @@ describe('loadRegistry', () => {
     })
   })
 
+  it('loads the published registry and supports the examples from the README', async () => {
+    fetchMock.mockResolvedValue(new Response(publishedRegistry))
+
+    const registry = await loadRegistry()
+    const available = searchPickupPoints(registry.points, 'CHBK2')
+      .find(({ code }) => code === 'CHBK2')
+
+    expect(registry.demoParcelWeightKg).toBe(30)
+    expect(available).toMatchObject({ address: 'ул. Водопроводная, 22' })
+    expect(confirmPickupPoint(registry.points, 'CHBK2')).toEqual(available)
+    expect(registry.points).toContainEqual(expect.objectContaining({
+      code: 'CHBK8',
+      availableForPickup: false,
+    }))
+    expect(searchPickupPoints(registry.points, 'CHBK8')).toEqual([])
+    expect(confirmPickupPoint(registry.points, 'CHBK8')).toBeUndefined()
+    expect(searchPickupPoints(registry.points, 'ул. Несуществующая, 1')).toEqual([])
+  })
+
   it('propagates a network failure', async () => {
     const error = new TypeError('Network error')
     fetchMock.mockRejectedValue(error)
@@ -83,6 +104,8 @@ describe('loadRegistry', () => {
     { problem: 'invalid date format', data: { ...registryFile, checkedOn: '27.11.2026' } },
     { problem: 'invalid calendar date', data: { ...registryFile, checkedOn: '2026-02-29' } },
     { problem: 'invalid synthetic marker', data: { ...registryFile, isSynthetic: 'yes' } },
+    { problem: 'text demo parcel weight', data: { ...registryFile, demoParcelWeightKg: '30' } },
+    { problem: 'nonpositive demo parcel weight', data: { ...registryFile, demoParcelWeightKg: 0 } },
     { problem: 'null point', data: { ...registryFile, points: [null] } },
     { problem: 'missing code', data: { ...registryFile, points: [{ city: point.city }] } },
     { problem: 'blank city', data: { ...registryFile, points: [{ ...point, city: '  ' }] } },
