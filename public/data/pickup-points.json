@@ -1,6 +1,5 @@
 {
   "checkedOn": "2026-11-27",
-  "demoParcelWeightKg": 30,
   "points": [
     {
       "code": "CHBK1",
@@ -42,7 +41,7 @@
       "code": "CHBK8",
       "city": "Чебоксары",
       "address": "ул. Гузовского, 16",
-      "availableForPickup": false,
+      "availableForPickup": true,
       "type": "PICKUP_POINT",
       "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk8/",
       "verifiedParcelWeightKg": 25

@@ -59,23 +59,40 @@ describe('loadRegistry', () => {
     })
   })
 
-  it('loads the published registry and supports the examples from the README', async () => {
+  it('uses the flags from the published registry for the README searches', async () => {
     fetchMock.mockResolvedValue(new Response(publishedRegistry))
 
-    const registry = await loadRegistry()
-    const available = searchPickupPoints(registry.points, 'CHBK2')
+    const { points } = await loadRegistry()
+    const available = searchPickupPoints(points, 'CHBK2')
       .find(({ code }) => code === 'CHBK2')
 
-    expect(registry.demoParcelWeightKg).toBe(30)
     expect(available).toMatchObject({ address: 'ул. Водопроводная, 22' })
-    expect(confirmPickupPoint(registry.points, 'CHBK2')).toEqual(available)
-    expect(registry.points).toContainEqual(expect.objectContaining({
+    expect(confirmPickupPoint(points, 'CHBK2')).toEqual(available)
+    const chbk8 = confirmPickupPoint(points, 'CHBK8')
+    expect(chbk8).toMatchObject({
       code: 'CHBK8',
-      availableForPickup: false,
+      address: 'ул. Гузовского, 16',
+      availableForPickup: true,
+    })
+    expect(searchPickupPoints(points, 'CHBK8')).toEqual([chbk8])
+    expect(searchPickupPoints(points, 'ул. Несуществующая, 1')).toEqual([])
+  })
+
+  it('filters and confirms points using the availability flag independently of weight limits', async () => {
+    const availablePoint = { ...point, code: 'TEST-102', availableForPickup: true }
+    fetchMock.mockResolvedValue(Response.json({
+      ...registryFile,
+      points: [
+        { ...point, verifiedParcelWeightKg: 75 },
+        { ...availablePoint, verifiedParcelWeightKg: 25 },
+      ],
     }))
-    expect(searchPickupPoints(registry.points, 'CHBK8')).toEqual([])
-    expect(confirmPickupPoint(registry.points, 'CHBK8')).toBeUndefined()
-    expect(searchPickupPoints(registry.points, 'ул. Несуществующая, 1')).toEqual([])
+
+    const { points } = await loadRegistry()
+
+    expect(searchPickupPoints(points, point.city)).toEqual([availablePoint])
+    expect(confirmPickupPoint(points, point.code)).toBeUndefined()
+    expect(confirmPickupPoint(points, availablePoint.code)).toEqual(availablePoint)
   })
 
   it('propagates a network failure', async () => {
@@ -104,8 +121,6 @@ describe('loadRegistry', () => {
     { problem: 'invalid date format', data: { ...registryFile, checkedOn: '27.11.2026' } },
     { problem: 'invalid calendar date', data: { ...registryFile, checkedOn: '2026-02-29' } },
     { problem: 'invalid synthetic marker', data: { ...registryFile, isSynthetic: 'yes' } },
-    { problem: 'text demo parcel weight', data: { ...registryFile, demoParcelWeightKg: '30' } },
-    { problem: 'nonpositive demo parcel weight', data: { ...registryFile, demoParcelWeightKg: 0 } },
     { problem: 'null point', data: { ...registryFile, points: [null] } },
     { problem: 'missing code', data: { ...registryFile, points: [{ city: point.city }] } },
     { problem: 'blank city', data: { ...registryFile, points: [{ ...point, city: '  ' }] } },

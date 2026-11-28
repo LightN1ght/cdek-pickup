@@ -40,17 +40,10 @@ function parseRegistry(value: unknown): Registry {
     throw new Error('Invalid pickup registry')
   }
 
-  const { checkedOn, isSynthetic = false, points: entries, demoParcelWeightKg } = value
+  const { checkedOn, isSynthetic = false, points: entries } = value
   if (!isCalendarDate(checkedOn) || typeof isSynthetic !== 'boolean' || !Array.isArray(entries)) {
     throw new Error('Invalid pickup registry fields')
   }
-  if (
-    demoParcelWeightKg !== undefined &&
-    (typeof demoParcelWeightKg !== 'number' || !Number.isFinite(demoParcelWeightKg) || demoParcelWeightKg <= 0)
-  ) {
-    throw new Error('Invalid demo parcel weight')
-  }
-
   const points = entries.map(parsePoint)
   if (new Set(points.map(({ code }) => code)).size !== points.length) {
     throw new Error('Duplicate pickup point code')
@@ -60,7 +53,6 @@ function parseRegistry(value: unknown): Registry {
     points,
     checkedOn,
     isSynthetic,
-    ...(demoParcelWeightKg === undefined ? {} : { demoParcelWeightKg }),
   }
 }
 
