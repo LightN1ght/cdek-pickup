@@ -1,0 +1,177 @@
+{
+  "checkedOn": "2026-11-27",
+  "hasDemoAvailability": true,
+  "points": [
+    {
+      "code": "CHBK1",
+      "city": "Чебоксары",
+      "address": "ул. Юрия Гагарина, 27",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk1/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK2",
+      "city": "Чебоксары",
+      "address": "ул. Водопроводная, 22",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk2/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK6",
+      "city": "Чебоксары",
+      "address": "пр-т 9-й Пятилетки, 3",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk6/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK7",
+      "city": "Чебоксары",
+      "address": "ул. Гражданская, 95",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk7/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK8",
+      "city": "Чебоксары",
+      "address": "ул. Гузовского, 16",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk8/",
+      "verifiedParcelWeightKg": 25
+    },
+    {
+      "code": "CHBK9",
+      "city": "Чебоксары",
+      "address": "ул. Новогородская, 34",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk9/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK10",
+      "city": "Чебоксары",
+      "address": "ул. Ленинского Комсомола, 23 кор. 3",
+      "availableForPickup": false,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk10/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK12",
+      "city": "Чебоксары",
+      "address": "ул. Университетская, с32",
+      "availableForPickup": true,
+      "type": "PARCEL_LOCKER",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk12/",
+      "verifiedParcelWeightKg": 30
+    },
+    {
+      "code": "CHBK14",
+      "city": "Чебоксары",
+      "address": "пр-т Максима Горького, 4",
+      "availableForPickup": true,
+      "type": "PARCEL_LOCKER",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk14/",
+      "verifiedParcelWeightKg": 30
+    },
+    {
+      "code": "CHBK16",
+      "city": "Чебоксары",
+      "address": "ул. Мичмана Павлова, 76",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk16/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK66",
+      "city": "Чебоксары",
+      "address": "пр-т Тракторостроителей, 54, корп. 1",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk66/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK70",
+      "city": "Чебоксары",
+      "address": "ул. Богдана Хмельницкого, 65",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk70/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK73",
+      "city": "Чебоксары",
+      "address": "ул. Пирогова, 1, корп. 6",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk73/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK74",
+      "city": "Чебоксары",
+      "address": "ул. Ярославская, 58",
+      "availableForPickup": false,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk74/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK77",
+      "city": "Чебоксары",
+      "address": "ул. Фёдора Гладкова, 34",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk77/",
+      "verifiedParcelWeightKg": 75
+    },
+    {
+      "code": "CHBK78",
+      "city": "Чебоксары",
+      "address": "ул. Короленко, 12",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/chbk78/",
+      "verifiedParcelWeightKg": 35
+    },
+    {
+      "code": "NVCH2",
+      "city": "Новочебоксарск",
+      "address": "ул. Винокурова, 35",
+      "availableForPickup": true,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/nvch2/",
+      "verifiedParcelWeightKg": 100000
+    },
+    {
+      "code": "NVCH3",
+      "city": "Новочебоксарск",
+      "address": "ул. 10-ой Пятилетки, 31",
+      "availableForPickup": false,
+      "type": "PICKUP_POINT",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/nvch3/",
+      "verifiedParcelWeightKg": 65
+    },
+    {
+      "code": "NVCH4",
+      "city": "Новочебоксарск",
+      "address": "ул. Советская, 62",
+      "availableForPickup": true,
+      "type": "PARCEL_LOCKER",
+      "sourceUrl": "https://www.cdek.ru/ru/offices/view/nvch4/",
+      "verifiedParcelWeightKg": 30
+    }
+  ]
+}
