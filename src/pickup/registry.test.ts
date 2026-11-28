@@ -13,6 +13,7 @@ const point = {
 const registryFile = {
   checkedOn: '2024-02-29',
   isSynthetic: true,
+  hasDemoAvailability: false,
   points: [point],
 }
 
@@ -37,13 +38,14 @@ describe('loadRegistry', () => {
     )
   })
 
-  it('accepts an empty registry with no synthetic marker', async () => {
+  it('accepts a minimal empty registry', async () => {
     fetchMock.mockResolvedValue(Response.json({ checkedOn: '2026-11-27', points: [] }))
 
     await expect(loadRegistry()).resolves.toEqual({
       checkedOn: '2026-11-27',
       points: [],
       isSynthetic: false,
+      hasDemoAvailability: false,
     })
   })
 
@@ -62,7 +64,8 @@ describe('loadRegistry', () => {
   it('uses the flags from the published registry for the README searches', async () => {
     fetchMock.mockResolvedValue(new Response(publishedRegistry))
 
-    const { points } = await loadRegistry()
+    const { points, hasDemoAvailability } = await loadRegistry()
+    expect(hasDemoAvailability).toBe(true)
     const available = searchPickupPoints(points, 'CHBK2')
       .find(({ code }) => code === 'CHBK2')
 
@@ -75,6 +78,11 @@ describe('loadRegistry', () => {
       availableForPickup: true,
     })
     expect(searchPickupPoints(points, 'CHBK8')).toEqual([chbk8])
+    for (const code of ['CHBK10', 'CHBK74', 'NVCH3']) {
+      expect(points.find((point) => point.code === code)?.availableForPickup).toBe(false)
+      expect(searchPickupPoints(points, code)).toEqual([])
+      expect(confirmPickupPoint(points, code)).toBeUndefined()
+    }
     expect(searchPickupPoints(points, 'ул. Несуществующая, 1')).toEqual([])
   })
 
@@ -121,6 +129,7 @@ describe('loadRegistry', () => {
     { problem: 'invalid date format', data: { ...registryFile, checkedOn: '27.11.2026' } },
     { problem: 'invalid calendar date', data: { ...registryFile, checkedOn: '2026-02-29' } },
     { problem: 'invalid synthetic marker', data: { ...registryFile, isSynthetic: 'yes' } },
+    { problem: 'invalid demo availability marker', data: { ...registryFile, hasDemoAvailability: 'yes' } },
     { problem: 'null point', data: { ...registryFile, points: [null] } },
     { problem: 'missing code', data: { ...registryFile, points: [{ city: point.city }] } },
     { problem: 'blank city', data: { ...registryFile, points: [{ ...point, city: '  ' }] } },
